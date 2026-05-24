@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean Grammar 🌊</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-ocean-bg">
+    <div class="sp-bubble sb1"></div>
+    <div class="sp-bubble sb2"></div>
+    <div class="sp-bubble sb3"></div>
+    <div class="sp-bubble sb4"></div>
+    <div class="sp-bubble sb5"></div>
+    <div class="sp-fish-swim sf1">🐠</div>
+    <div class="sp-fish-swim sf2">🐟</div>
+    <div class="sp-fish-swim sf3">🐡</div>
+  </div>
+  <div class="sp-content">
+    <div class="sp-fish">🌊</div>
+    <div class="sp-title">Ocean Grammar</div>
+    <div class="sp-sub">~ dive into english ~</div>
+    <div class="sp-dev">
+      <span class="sp-dev-ico">🧑‍💻</span>
+      <div class="sp-dev-lbl">Developed by</div>
+      <div class="sp-dev-name">Dennis Halomoan Ambarita</div>
+      <div class="sp-dev-nim">NIM : 2505181081</div>
+    </div>
+    <button class="sp-start-btn" onclick="hideSplash()" id="startBtn">
+      <span class="sp-start-ripple"></span>
+      <span class="sp-start-icon">🚀</span>
+      <span class="sp-start-text">DIVE IN!</span>
+      <span class="sp-start-sub">Start Your Adventure</span>
+    </button>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Toggle Music">🎵</button>
+
+<!-- WATERMARK -->
+<div class="watermark">
+  <div class="wm-ava">🧑‍💻</div>
+  <div>
+    <div class="wm-lbl">Developer</div>
+    <div class="wm-name">Dennis H. Ambarita</div>
+    <div class="wm-nim">NIM: 2505181081</div>
+  </div>
+</div>
+
+<!-- BG -->
+<div class="bg">
+  <div class="wave w1"></div>
+  <div class="wave w2"></div>
+  <div class="wave w3"></div>
+</div>
+<div id="fishLayer"></div>
+
+<!-- ══ MENU ══ -->
+<div id="menu" class="screen">
+  <div class="menu-wrap">
+    <div class="logo">🌊</div>
+    <h1 class="menu-title">Ocean Grammar</h1>
+    <p class="menu-sub">Master English grammar through fun ocean adventures! 🐬</p>
+
+    <div class="divider">Choose Your Depth</div>
+
+    <div class="level-grid">
+      <div class="lv-card lv-easy" onclick="startGame('easy')">
+        <span class="lv-ico">🐠</span>
+        <span class="lv-name">Easy</span>
+        <span class="lv-tag">8 Min • Friendly</span>
+        <span class="lv-depth">Shallow Water</span>
+      </div>
+      <div class="lv-card lv-med" onclick="startGame('medium')">
+        <span class="lv-ico">🦑</span>
+        <span class="lv-name">Medium</span>
+        <span class="lv-tag">5 Min • Challenging</span>
+        <span class="lv-depth">Deep Sea</span>
+      </div>
+      <div class="lv-card lv-hard" onclick="startGame('hard')">
+        <span class="lv-ico">🦈</span>
+        <span class="lv-name">Hard</span>
+        <span class="lv-tag">3 Min • Hardcore</span>
+        <span class="lv-depth">The Abyss</span>
+      </div>
+    </div>
+
+    <div class="divider">Mini Games</div>
+
+    <div class="mg-grid">
+      <div class="mg-card"><span class="mg-ico">🫧</span><h3>Bubble Sort</h3><p>Arrange words into the correct sentence order!</p></div>
+      <div class="mg-card"><span class="mg-ico">🐚</span><h3>Shell Pick</h3><p>Pick the right word to complete the blank!</p></div>
+      <div class="mg-card"><span class="mg-ico">🐙</span><h3>Tentacle Match</h3><p>Match sentence halves to make it correct!</p></div>
+      <div class="mg-card"><span class="mg-ico">🎣</span><h3>Reel In</h3><p>Find the odd word that does NOT belong!</p></div>
+      <div class="mg-card"><span class="mg-ico">⚔️</span><h3>Grammar Duel</h3><p>Fill TWO blanks — double the challenge!</p></div>
+      <div class="mg-card"><span class="mg-ico">🔍</span><h3>True or False</h3><p>Is the sentence grammatically correct?</p></div>
+      <div class="mg-card"><span class="mg-ico">❓</span><h3>Punc Pick</h3><p>Choose the right punctuation for the sentence!</p></div>
+      <div class="mg-card"><span class="mg-ico">🗺️</span><h3>Word Map</h3><p>Fill in the blank by typing the correct answer!</p></div>
+    </div>
+
+    <div class="divider">Topics You'll Learn</div>
+
+    <div class="info-row">
+      <div class="info-card"><h3>🕐 Verb Tenses</h3><p>Simple Present, Past, Future, Continuous, Perfect</p></div>
+      <div class="info-card"><h3>📰 Articles</h3><p>a, an, the — when and how to use them</p></div>
+      <div class="info-card"><h3>🔗 Conjunctions</h3><p>and, but, so, because, although, however</p></div>
+      <div class="info-card"><h3>📍 Prepositions</h3><p>in, on, at, by, with, for, of, about</p></div>
+      <div class="info-card"><h3>✅ Subject-Verb</h3><p>Agreement rules for singular and plural</p></div>
+      <div class="info-card"><h3>❗ Punctuation</h3><p>Commas, apostrophes, and question marks</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GAME ══ -->
+<div id="game" class="screen hidden">
+  <div class="hud">
+    <div class="chip chip-score">⭐ <span id="scoreDisp">0</span></div>
+    <div class="chip chip-q">🌊 <span id="qDisp">1/12</span></div>
+    <div class="chip chip-time">⏱ <span id="timeDisp">480</span>s</div>
+    <div class="chip chip-lv">🐠 <span id="lvDisp">Easy</span></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-bar" id="progBar"></div>
+    <div class="prog-fish" id="progFish">🐟</div>
+  </div>
+
+  <div class="chal-card">
+    <span class="topic-badge" id="topicBadge">Verb Tenses</span>
+    <span class="mg-badge" id="mgBadge">🫧 Bubble Sort</span>
+    <h2 class="chal-title" id="chalTitle">Arrange the words!</h2>
+    <p class="chal-sub" id="chalSub">Build the correct sentence from the bubbles.</p>
+  </div>
+
+  <div class="hint-box" id="hintBox">
+    <div class="hint-title">🔦 Grammar Tip</div>
+    <div id="hintText"></div>
+  </div>
+  <div class="tip-bar" id="tipBar" style="display:none">
+    <span class="tip-ico">🌿</span><span id="tipText"></span>
+  </div>
+
+  <!-- MG1: BUBBLE SORT -->
+  <div id="mg1" class="mg-area">
+    <div class="shelf-lbl">🪸 Your Sentence — tap to remove last word</div>
+    <div class="coral-shelf" id="cShelf"></div>
+    <div class="bank-lbl">🫧 Word Bubbles — tap in order!</div>
+    <div class="word-bank" id="wBank"></div>
+  </div>
+
+  <!-- MG2: SHELL PICK -->
+  <div id="mg2" class="mg-area hidden">
+    <div class="fill-sent" id="fillSent"></div>
+    <div class="shell-lbl">🐚 Pick the right shell!</div>
+    <div class="shell-row" id="shellRow"></div>
+  </div>
+
+  <!-- MG3: TENTACLE MATCH -->
+  <div id="mg3" class="mg-area hidden">
+    <div class="tent-lbl">🐙 Match the sentence halves!</div>
+    <div class="tent-wrap" id="tentWrap"></div>
+  </div>
+
+  <!-- MG4: REEL IN -->
+  <div id="mg4" class="mg-area hidden">
+    <div class="reel-lbl">🎣 Find the word that does NOT belong!</div>
+    <div class="reel-sent" id="reelSent"></div>
+  </div>
+
+  <!-- MG5: GRAMMAR DUEL -->
+  <div id="mg5" class="mg-area hidden">
+    <div class="duel-sent" id="duelSent"></div>
+    <div class="duel-lbl">⚔️ Fill both blanks!</div>
+    <div class="duel-groups" id="duelGroups"></div>
+  </div>
+
+  <!-- MG6: TRUE/FALSE -->
+  <div id="mg6" class="mg-area hidden">
+    <div class="truth-sent" id="truthSent"></div>
+    <div class="truth-lbl">Is this sentence grammatically correct?</div>
+    <div class="tf-row">
+      <div class="tf-btn tf-true" onclick="selectTF(true)" id="tfTrue">✅ True</div>
+      <div class="tf-btn tf-false" onclick="selectTF(false)" id="tfFalse">❌ False</div>
+    </div>
+    <div class="truth-explain" id="truthExplain" style="display:none"></div>
+  </div>
+
+  <!-- MG7: PUNCTUATION PICKER -->
+  <div id="mg7" class="mg-area hidden">
+    <div class="punc-sent" id="puncSent"></div>
+    <div class="punc-lbl">❓ Which punctuation mark fits in the blank?</div>
+    <div class="punc-opts" id="puncOpts"></div>
+  </div>
+
+  <!-- MG8: WORD MAP (Type Answer) -->
+  <div id="mg8" class="mg-area hidden">
+    <div class="wmap-sent" id="wmapSent"></div>
+    <div class="wmap-lbl">🗺️ Type the correct word in the blank!</div>
+    <div class="wmap-input-wrap">
+      <input type="text" id="wmapInput" class="wmap-input" placeholder="Type your answer here..." autocomplete="off" autocorrect="off" spellcheck="false">
+      <div class="wmap-clues" id="wmapClues"></div>
+    </div>
+  </div>
+
+  <div class="feedback" id="fb"></div>
+
+  <div class="action-row">
+    <button class="btn btn-check" onclick="checkAnswer()">✅ Submit</button>
+    <button class="btn btn-reset" onclick="resetRound()">🔄 Reset</button>
+    <button class="btn btn-hint" onclick="toggleHint()">🔦 Hint</button>
+    <button class="btn btn-skip" onclick="skipQ()">⏭ Skip (−5s)</button>
+  </div>
+</div>
+
+<!-- ══ RESULTS ══ -->
+<div id="results" class="screen" style="display:none">
+  <div class="res-inner">
+    <span class="res-fish" id="resFish">🏆</span>
+    <div class="res-title" id="resTitle">Ocean Champion!</div>
+    <div class="res-sub" id="resSub">You mastered the deep!</div>
+    <div class="res-stats">
+      <div class="stat-card"><span class="stat-num sn-score" id="finScore">0</span><span class="stat-lbl">Score</span></div>
+      <div class="stat-card"><span class="stat-num sn-cor" id="finCor">0</span><span class="stat-lbl">Correct</span></div>
+      <div class="stat-card"><span class="stat-num sn-wr" id="finWr">0</span><span class="stat-lbl">Wrong</span></div>
+      <div class="stat-card"><span class="stat-num sn-ti" id="finTi">0s</span><span class="stat-lbl">Time Left</span></div>
+    </div>
+    <div class="res-bar-wrap"><div class="res-bar" id="resBar"></div></div>
+    <div class="res-bar-lbl" id="resBarLbl">0%</div>
+    <button class="replay-btn" onclick="goHome()">🌊 Dive Again!</button>
+  </div>
+  <div class="res-bubbles" id="resBubbles"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
